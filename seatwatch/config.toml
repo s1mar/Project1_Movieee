@@ -70,11 +70,9 @@ interval_seconds = 45
 duration_seconds = 300
 # Do not re-alert about the same seat for 6 hours.
 cooldown_seconds = 21600
-# Dune: Part Three just opened, so central seats are widely available now.
-# Stay quiet about that baseline on the first run and only alert when a
-# genuinely new central E+ seat opens up (a cancellation). Flip to true to
-# also be told which qualifying seats are already free.
-alert_on_first_run = false
+# Also alert about matching seats already free the first time a showtime is
+# seen, so good seats in newly added showtimes are not skipped silently.
+alert_on_first_run = true
 state_path = "state/state.json"
 # After this many consecutive failed polls, send a "seatwatch is broken"
 # notice. Otherwise a dead endpoint looks exactly like a sold-out show.
