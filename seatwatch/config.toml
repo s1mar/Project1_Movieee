@@ -32,8 +32,9 @@ max_row = ""
 max_centre_offset = 0.5
 # Wheelchair and companion seats are left for people who need them.
 include_accessible = false
-# Raise to 2 to only hear about pairs of seats side by side.
-min_adjacent = 1
+# Two tickets needed: only alert when 2+ matching seats are side by side.
+# Set to 1 to hear about single seats as well.
+min_adjacent = 2
 
 [alerts]
 # ntfy priority. "max" (5) punches through Do Not Disturb, so an early
