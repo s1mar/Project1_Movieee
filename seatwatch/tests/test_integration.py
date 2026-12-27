@@ -132,7 +132,7 @@ duration_seconds = 0
 cooldown_seconds = 21600
 alert_on_first_run = true
 health_warn_after = 3
-state_path = "{self.tmp.name}/state.json"
+state_path = "{pathlib.Path(self.tmp.name).as_posix()}/state.json"
 
 [api]
 base_url = "{base}"
@@ -185,7 +185,21 @@ url = "https://example.invalid/seats"
         self.assertEqual(push["topic"], "test-topic")
         self.assertIn("1 seat", push["title"])
         self.assertIn("E8", push["body"])
-        self.assertEqual(push["click"], "https://example.invalid/seats")
+        link = ("https://www.cineplex.com/ticketing/preview"
+                "?theatreId=7031&showtimeId=555&dbox=False")
+        self.assertEqual(push["click"], link)
+        self.assertEqual([a["url"] for a in push["actions"]], [link])
+
+    def test_started_shows_are_dropped_but_later_ones_still_polled(self):
+        # The past show is listed first; only the future one may be polled.
+        text = self.cfg.read_text()
+        self.cfg.write_text(text.replace(
+            'id = "555"', 'id = "555"\nstarts = "2020-01-01T19:00:00"')
+            + '\n[[showtimes]]\nid = "777"\nstarts = "2099-01-01T19:00:00"\n')
+        self.run_cli("watch")
+        state = (pathlib.Path(self.tmp.name) / "state.json").read_text()
+        self.assertIn("7031:777", state)
+        self.assertNotIn("7031:555", state)
 
     def test_same_seat_does_not_push_twice(self):
         self.run_cli("watch")

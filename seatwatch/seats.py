@@ -185,8 +185,10 @@ class Match:
 
 def row_extent(seats: list[Seat], row: str) -> tuple[int, int]:
     """Leftmost and rightmost column number physically present in a row."""
-    cols = [s.position for s in seats if s.row == row]
-    cols = [c for c in cols if c]
+    # Grid columns start at 0, so 0 is a real seat there. It only means
+    # "unknown" when the position had to be guessed from the seat label.
+    cols = [s.position for s in seats if s.row == row
+            and (s.column is not None or s.position)]
     return (min(cols), max(cols)) if cols else (0, 0)
 
 

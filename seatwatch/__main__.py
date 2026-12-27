@@ -23,7 +23,7 @@ from .cineplex import (SEAT_AVAILABILITY, SEAT_LAYOUT, CineplexError, Client,
                        NotFound, PostShowtime)
 from .discovery import dates_ahead, describe_shape, find_showtimes
 from .control import PAUSE, RESUME, STATUS, read_commands
-from .notify import Alert, dispatch, resolve_deeplink
+from .notify import Alert, dispatch, seat_map_url
 from .seats import Match, extract_seats, match_seats, parse_seatmap
 from .urlparse_ids import extract as extract_ids
 from .state import State
@@ -123,13 +123,7 @@ def discover_showtimes(cfg, client) -> list:
         for hit in find_showtimes(payload, cfg.film_id,
                                   cfg.discover_experiences):
             found.setdefault(hit.id, Showtime(
-                id=hit.id, label=hit.label, starts=hit.starts_at,
-                # Tap target is the app deep link; booking_url is the
-                # browser fallback. Both come straight from the feed.
-                url=hit.deeplink_url or hit.seat_map_url
-                    or f"https://www.cineplex.com/ticketing/preview"
-                       f"?theatreId={location}&showtimeId={hit.id}",
-                booking_url=hit.booking_url))
+                id=hit.id, label=hit.label, starts=hit.starts_at))
     if found:
         print(f"  discovered {len(found)} showtime(s) over "
               f"{cfg.discover_days} day(s)")
@@ -240,7 +234,7 @@ def _send_status(cfg, state, paused: bool):
     tracked = [k for k in shows if k != "__watchlist__"]
     watching = "PAUSED" if paused else "watching"
     body = (f"{watching}: {len(cfg.showtimes)} showtime(s), rows "
-            f"{cfg.criteria.min_row}+ centre. Send pause / resume to control.")
+            f"{_rows(cfg)} centre. Send pause / resume to control.")
     dispatch(Alert(title=f"seatwatch status - {watching}", body=body,
                    priority="default"))
     print(f"  control: status sent ({watching})")
@@ -263,6 +257,11 @@ def cmd_watch(args, cfg):
         return 2
 
     now = time.time()
+    # Shows that have started would count as imminent and eat the request
+    # budget. If every show is over, keep them so the "nothing left" notice
+    # below still fires.
+    upcoming = [s for s in cfg.showtimes if s.hours_until(now) > -0.5]
+    cfg.showtimes = upcoming or cfg.showtimes
     passes_planned, interval, strides = plan_schedule(cfg, cfg.showtimes, now)
     stride_of = {s.id: strides[i] for i, s in enumerate(cfg.showtimes)}
     imminent = sum(1 for v in strides if v == 1)
@@ -305,7 +304,7 @@ def cmd_watch(args, cfg):
                           f"{showtime.label or showtime.id}.\n\n{problem}\n\n"
                           f"Silence from here means nothing until this is "
                           f"fixed. Run: python -m seatwatch dump"),
-                    url=showtime.url or cfg.booking_url, priority="default")
+                    url=_seat_map(cfg, showtime), priority="default")
                 if dispatch(warn):
                     print("  >> health warning sent")
             if not healthy:
@@ -361,6 +360,15 @@ def cmd_watch(args, cfg):
     return 0
 
 
+def _rows(cfg) -> str:
+    c = cfg.criteria
+    return f"{c.min_row}-{c.max_row}" if c.max_row else f"{c.min_row}+"
+
+
+def _seat_map(cfg, showtime) -> str:
+    return seat_map_url(showtime.theatre_id or cfg.theatre_id, showtime.id)
+
+
 def _build_alert(cfg, showtime, matches, first_run):
     when = showtime.label or f"showtime {showtime.id}"
     count = len(matches)
@@ -369,22 +377,14 @@ def _build_alert(cfg, showtime, matches, first_run):
     title = f"{count} {seat_word} {verb} - {when}"
     lines = [
         f"{cfg.theatre_name or 'Cineplex'} - {when}",
-        f"Rows {cfg.criteria.min_row}+, middle of the row:",
+        f"Rows {_rows(cfg)}, middle of the row:",
         "",
         _describe(matches, limit=12),
         "",
-        "Cancellations go fast - tap to open the app and grab it.",
+        "Cancellations go fast - tap for the seat map, then Buy Tickets.",
     ]
-    # Tap target: the clean www.cineplex.com page for this showtime. An
-    # Android intent:// that force-launches the app was tried and reverted -
-    # the Cineplex app registers no handler for it ("No Activity found"), and
-    # ntfy doesn't honor the intent's browser fallback, so it errored instead
-    # of opening anything. A plain https link reliably opens the page (with
-    # the site's own "Continue in App" button), and opens the app directly if
-    # the user has set Cineplex as the default handler for its links.
-    tap = resolve_deeplink(showtime.url) if showtime.url else cfg.booking_url
-    return Alert(title=title, body="\n".join(lines), url=tap,
-                 booking_url=showtime.booking_url, priority=cfg.priority)
+    return Alert(title=title, body="\n".join(lines),
+                 url=_seat_map(cfg, showtime), priority=cfg.priority)
 
 
 def cmd_dump(args, cfg):

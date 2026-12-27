@@ -1,7 +1,7 @@
 # seatwatch - Dune: Part Three, IMAX 70mm, Montreal
 #
 # The theatre and film IDs below are already filled in. [discovery] is on, so
-# every IMAX 70mm Dune: Part Three session at this theatre over the next 7 days
+# every IMAX 70mm Dune: Part Three session at this theatre over the next 21 days
 # is watched automatically (needs the CINEPLEX_API_KEY secret). The [[showtimes]]
 # blocks at the bottom are a hand-listed fallback used when the key is missing;
 # to refresh them by hand:
@@ -22,14 +22,14 @@ booking_url = "https://www.cineplex.com/movie/dune-part-three"
 film_id = "37998"
 
 [criteria]
-# Row E and back - the good half for 70mm IMAX.
-min_row = "E"
-# Optional back limit, e.g. "L". Empty means no limit.
-max_row = ""
-# 0.0 = dead centre, 1.0 = the outermost seat. 0.5 keeps the middle half and
-# excludes edge seats entirely. This means silence until a genuinely central
-# E+ seat cancels - the right trade for wanting a good seat, not any seat.
-max_centre_offset = 0.5
+# Rows F to K: the main block behind the aisle, back to the last row.
+min_row = "F"
+# Optional back limit. Empty means no limit.
+max_row = "K"
+# 0.0 = dead centre, 1.0 = the outermost seat. 0.2 keeps seats within
+# about 3 of the middle (F15-F21 in a 35-seat row). This means silence until a
+# genuinely central pair cancels - the right trade for wanting the best seats.
+max_centre_offset = 0.2
 # Wheelchair and companion seats are left for people who need them.
 include_accessible = false
 # Two tickets needed: only alert when 2+ matching seats are side by side.
@@ -79,8 +79,9 @@ state_path = "state/state.json"
 health_warn_after = 3
 # Cap on seat requests per ~5-minute run. Spent on the soonest showtimes
 # first: imminent shows (< 12h) polled every pass, nearer days less often,
-# later-in-week a single baseline check.
-max_requests_per_run = 90
+# later-in-week a single baseline check. 140 leaves room for repeat checks on
+# top of one full pass over 80 showtimes.
+max_requests_per_run = 140
 
 [api]
 base_url = "https://apis.cineplex.com"
@@ -95,231 +96,412 @@ layout_path = ""
 # secret - the showtimes feed is the one Cineplex endpoint that requires a key.
 # With it off (or the key missing), only the [[showtimes]] blocks below run.
 enabled = true
-days = 7
+days = 21
 # Only IMAX 70mm sessions, not the regular, 3D, D-BOX or plain-IMAX screenings.
 experiences = ["IMAX", "70mm"]
 
 # Discovery hits the showtimes feed Cineplex's own site uses; it answers 401
 # without a key.
 
-# One block per screening. These 31 IMAX 70mm sessions were discovered for the
-# 7 days from 2026-12-27. `url` is the Cineplex app deep link (tap opens the app
-# straight to the showtime); `booking_url` is the browser booking flow. With
-# [discovery] on they refresh automatically.
+# One block per screening: all 80 IMAX 70mm sessions on sale on 2026-12-27,
+# running to 2027-01-14. Alert links are built from the id, so no urls here.
 
 [[showtimes]]
 id = "405783"
 label = "Sun 27 Dec, 7:30 PM (IMAX/70mm)"
 starts = "2026-12-27T19:30:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405783&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405783&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405784"
 label = "Sun 27 Dec, 10:45 PM (IMAX/70mm)"
 starts = "2026-12-27T22:45:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405784&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405784&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "411883"
 label = "Mon 28 Dec, 9:00 AM (IMAX/70mm)"
 starts = "2026-12-28T09:00:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=411883&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=411883&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405788"
 label = "Mon 28 Dec, 12:30 PM (IMAX/70mm)"
 starts = "2026-12-28T12:30:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405788&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405788&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405787"
 label = "Mon 28 Dec, 3:55 PM (IMAX/70mm)"
 starts = "2026-12-28T15:55:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405787&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405787&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405786"
 label = "Mon 28 Dec, 7:30 PM (IMAX/70mm)"
 starts = "2026-12-28T19:30:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405786&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405786&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405785"
 label = "Mon 28 Dec, 10:45 PM (IMAX/70mm)"
 starts = "2026-12-28T22:45:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405785&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405785&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "411884"
 label = "Tue 29 Dec, 9:00 AM (IMAX/70mm)"
 starts = "2026-12-29T09:00:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=411884&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=411884&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405789"
 label = "Tue 29 Dec, 12:30 PM (IMAX/70mm)"
 starts = "2026-12-29T12:30:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405789&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405789&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405790"
 label = "Tue 29 Dec, 3:55 PM (IMAX/70mm)"
 starts = "2026-12-29T15:55:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405790&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405790&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405791"
 label = "Tue 29 Dec, 7:30 PM (IMAX/70mm)"
 starts = "2026-12-29T19:30:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405791&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405791&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405792"
 label = "Tue 29 Dec, 10:45 PM (IMAX/70mm)"
 starts = "2026-12-29T22:45:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405792&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405792&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "412870"
 label = "Wed 30 Dec, 9:00 AM (IMAX/70mm)"
 starts = "2026-12-30T09:00:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=412870&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=412870&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405793"
 label = "Wed 30 Dec, 12:30 PM (IMAX/70mm)"
 starts = "2026-12-30T12:30:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405793&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405793&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405794"
 label = "Wed 30 Dec, 3:55 PM (IMAX/70mm)"
 starts = "2026-12-30T15:55:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405794&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405794&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405795"
 label = "Wed 30 Dec, 7:30 PM (IMAX/70mm)"
 starts = "2026-12-30T19:30:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405795&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405795&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405796"
 label = "Wed 30 Dec, 10:45 PM (IMAX/70mm)"
 starts = "2026-12-30T22:45:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405796&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405796&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405797"
 label = "Thu 31 Dec, 11:50 AM (IMAX/70mm)"
 starts = "2026-12-31T11:50:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405797&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405797&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405798"
 label = "Thu 31 Dec, 3:20 PM (IMAX/70mm)"
 starts = "2026-12-31T15:20:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405798&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405798&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405799"
 label = "Thu 31 Dec, 6:50 PM (IMAX/70mm)"
 starts = "2026-12-31T18:50:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405799&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405799&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405800"
 label = "Thu 31 Dec, 10:15 PM (IMAX/70mm)"
 starts = "2026-12-31T22:15:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405800&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405800&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "412871"
 label = "Fri 1 Jan, 9:00 AM (IMAX/70mm)"
 starts = "2027-01-01T09:00:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=412871&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=412871&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405803"
 label = "Fri 1 Jan, 12:30 PM (IMAX/70mm)"
 starts = "2027-01-01T12:30:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405803&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405803&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405802"
 label = "Fri 1 Jan, 3:55 PM (IMAX/70mm)"
 starts = "2027-01-01T15:55:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405802&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405802&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405801"
 label = "Fri 1 Jan, 7:20 PM (IMAX/70mm)"
 starts = "2027-01-01T19:20:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405801&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405801&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405804"
 label = "Fri 1 Jan, 10:45 PM (IMAX/70mm)"
 starts = "2027-01-01T22:45:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405804&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405804&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "412659"
 label = "Sat 2 Jan, 9:00 AM (IMAX/70mm)"
 starts = "2027-01-02T09:00:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=412659&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=412659&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405805"
 label = "Sat 2 Jan, 12:30 PM (IMAX/70mm)"
 starts = "2027-01-02T12:30:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405805&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405805&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405806"
 label = "Sat 2 Jan, 3:55 PM (IMAX/70mm)"
 starts = "2027-01-02T15:55:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405806&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405806&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405807"
 label = "Sat 2 Jan, 7:20 PM (IMAX/70mm)"
 starts = "2027-01-02T19:20:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405807&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405807&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
 
 [[showtimes]]
 id = "405808"
 label = "Sat 2 Jan, 10:45 PM (IMAX/70mm)"
 starts = "2027-01-02T22:45:00"
-url = "https://apis.cineplex.com/prod/cpx/theatrical/deeplink?s=405808&a=0000000001&l=9406&m=dune-part-three&ss=False"
-booking_url = "https://apis.cineplex.com/prod/ticketing/api/v1/routing/redirect-to-ticketing?VistaSessionId=405808&VISTAHOCategoryCode=0000000001&LocationId=9406&IsSeriesShowtime=False"
+
+[[showtimes]]
+id = "412660"
+label = "Sun 3 Jan, 9:00 AM (IMAX/70mm)"
+starts = "2027-01-03T09:00:00"
+
+[[showtimes]]
+id = "405809"
+label = "Sun 3 Jan, 12:30 PM (IMAX/70mm)"
+starts = "2027-01-03T12:30:00"
+
+[[showtimes]]
+id = "405810"
+label = "Sun 3 Jan, 3:55 PM (IMAX/70mm)"
+starts = "2027-01-03T15:55:00"
+
+[[showtimes]]
+id = "405811"
+label = "Sun 3 Jan, 7:20 PM (IMAX/70mm)"
+starts = "2027-01-03T19:20:00"
+
+[[showtimes]]
+id = "405812"
+label = "Sun 3 Jan, 10:45 PM (IMAX/70mm)"
+starts = "2027-01-03T22:45:00"
+
+[[showtimes]]
+id = "405813"
+label = "Mon 4 Jan, 12:30 PM (IMAX/70mm)"
+starts = "2027-01-04T12:30:00"
+
+[[showtimes]]
+id = "405814"
+label = "Mon 4 Jan, 3:55 PM (IMAX/70mm)"
+starts = "2027-01-04T15:55:00"
+
+[[showtimes]]
+id = "405815"
+label = "Mon 4 Jan, 7:20 PM (IMAX/70mm)"
+starts = "2027-01-04T19:20:00"
+
+[[showtimes]]
+id = "405816"
+label = "Mon 4 Jan, 10:40 PM (IMAX/70mm)"
+starts = "2027-01-04T22:40:00"
+
+[[showtimes]]
+id = "405820"
+label = "Tue 5 Jan, 12:30 PM (IMAX/70mm)"
+starts = "2027-01-05T12:30:00"
+
+[[showtimes]]
+id = "405819"
+label = "Tue 5 Jan, 3:55 PM (IMAX/70mm)"
+starts = "2027-01-05T15:55:00"
+
+[[showtimes]]
+id = "405818"
+label = "Tue 5 Jan, 7:20 PM (IMAX/70mm)"
+starts = "2027-01-05T19:20:00"
+
+[[showtimes]]
+id = "405817"
+label = "Tue 5 Jan, 10:40 PM (IMAX/70mm)"
+starts = "2027-01-05T22:40:00"
+
+[[showtimes]]
+id = "405821"
+label = "Wed 6 Jan, 12:00 PM (IMAX/70mm)"
+starts = "2027-01-06T12:00:00"
+
+[[showtimes]]
+id = "405822"
+label = "Wed 6 Jan, 3:20 PM (IMAX/70mm)"
+starts = "2027-01-06T15:20:00"
+
+[[showtimes]]
+id = "405823"
+label = "Wed 6 Jan, 6:40 PM (IMAX/70mm)"
+starts = "2027-01-06T18:40:00"
+
+[[showtimes]]
+id = "405824"
+label = "Wed 6 Jan, 10:00 PM (IMAX/70mm)"
+starts = "2027-01-06T22:00:00"
+
+[[showtimes]]
+id = "405828"
+label = "Thu 7 Jan, 12:00 PM (IMAX/70mm)"
+starts = "2027-01-07T12:00:00"
+
+[[showtimes]]
+id = "405827"
+label = "Thu 7 Jan, 3:20 PM (IMAX/70mm)"
+starts = "2027-01-07T15:20:00"
+
+[[showtimes]]
+id = "405826"
+label = "Thu 7 Jan, 6:40 PM (IMAX/70mm)"
+starts = "2027-01-07T18:40:00"
+
+[[showtimes]]
+id = "405825"
+label = "Thu 7 Jan, 10:00 PM (IMAX/70mm)"
+starts = "2027-01-07T22:00:00"
+
+[[showtimes]]
+id = "405829"
+label = "Fri 8 Jan, 12:30 PM (IMAX/70mm)"
+starts = "2027-01-08T12:30:00"
+
+[[showtimes]]
+id = "405830"
+label = "Fri 8 Jan, 3:55 PM (IMAX/70mm)"
+starts = "2027-01-08T15:55:00"
+
+[[showtimes]]
+id = "405831"
+label = "Fri 8 Jan, 7:20 PM (IMAX/70mm)"
+starts = "2027-01-08T19:20:00"
+
+[[showtimes]]
+id = "405832"
+label = "Fri 8 Jan, 10:45 PM (IMAX/70mm)"
+starts = "2027-01-08T22:45:00"
+
+[[showtimes]]
+id = "405833"
+label = "Sat 9 Jan, 12:30 PM (IMAX/70mm)"
+starts = "2027-01-09T12:30:00"
+
+[[showtimes]]
+id = "405834"
+label = "Sat 9 Jan, 3:55 PM (IMAX/70mm)"
+starts = "2027-01-09T15:55:00"
+
+[[showtimes]]
+id = "405835"
+label = "Sat 9 Jan, 7:20 PM (IMAX/70mm)"
+starts = "2027-01-09T19:20:00"
+
+[[showtimes]]
+id = "405836"
+label = "Sat 9 Jan, 10:45 PM (IMAX/70mm)"
+starts = "2027-01-09T22:45:00"
+
+[[showtimes]]
+id = "405837"
+label = "Sun 10 Jan, 12:00 PM (IMAX/70mm)"
+starts = "2027-01-10T12:00:00"
+
+[[showtimes]]
+id = "405838"
+label = "Sun 10 Jan, 3:20 PM (IMAX/70mm)"
+starts = "2027-01-10T15:20:00"
+
+[[showtimes]]
+id = "405839"
+label = "Sun 10 Jan, 6:40 PM (IMAX/70mm)"
+starts = "2027-01-10T18:40:00"
+
+[[showtimes]]
+id = "405840"
+label = "Sun 10 Jan, 10:00 PM (IMAX/70mm)"
+starts = "2027-01-10T22:00:00"
+
+[[showtimes]]
+id = "405841"
+label = "Mon 11 Jan, 12:15 PM (IMAX/70mm)"
+starts = "2027-01-11T12:15:00"
+
+[[showtimes]]
+id = "405842"
+label = "Mon 11 Jan, 3:30 PM (IMAX/70mm)"
+starts = "2027-01-11T15:30:00"
+
+[[showtimes]]
+id = "405843"
+label = "Mon 11 Jan, 6:45 PM (IMAX/70mm)"
+starts = "2027-01-11T18:45:00"
+
+[[showtimes]]
+id = "405844"
+label = "Mon 11 Jan, 10:00 PM (IMAX/70mm)"
+starts = "2027-01-11T22:00:00"
+
+[[showtimes]]
+id = "405845"
+label = "Tue 12 Jan, 12:00 PM (IMAX/70mm)"
+starts = "2027-01-12T12:00:00"
+
+[[showtimes]]
+id = "405846"
+label = "Tue 12 Jan, 3:20 PM (IMAX/70mm)"
+starts = "2027-01-12T15:20:00"
+
+[[showtimes]]
+id = "405847"
+label = "Tue 12 Jan, 6:40 PM (IMAX/70mm)"
+starts = "2027-01-12T18:40:00"
+
+[[showtimes]]
+id = "405848"
+label = "Tue 12 Jan, 10:00 PM (IMAX/70mm)"
+starts = "2027-01-12T22:00:00"
+
+[[showtimes]]
+id = "405849"
+label = "Wed 13 Jan, 12:15 PM (IMAX/70mm)"
+starts = "2027-01-13T12:15:00"
+
+[[showtimes]]
+id = "405850"
+label = "Wed 13 Jan, 3:30 PM (IMAX/70mm)"
+starts = "2027-01-13T15:30:00"
+
+[[showtimes]]
+id = "405851"
+label = "Wed 13 Jan, 6:45 PM (IMAX/70mm)"
+starts = "2027-01-13T18:45:00"
+
+[[showtimes]]
+id = "405852"
+label = "Wed 13 Jan, 10:00 PM (IMAX/70mm)"
+starts = "2027-01-13T22:00:00"
+
+[[showtimes]]
+id = "405853"
+label = "Thu 14 Jan, 12:15 PM (IMAX/70mm)"
+starts = "2027-01-14T12:15:00"
+
+[[showtimes]]
+id = "405854"
+label = "Thu 14 Jan, 3:30 PM (IMAX/70mm)"
+starts = "2027-01-14T15:30:00"
+
+[[showtimes]]
+id = "405855"
+label = "Thu 14 Jan, 6:45 PM (IMAX/70mm)"
+starts = "2027-01-14T18:45:00"
+
+[[showtimes]]
+id = "405856"
+label = "Thu 14 Jan, 10:00 PM (IMAX/70mm)"
+starts = "2027-01-14T22:00:00"

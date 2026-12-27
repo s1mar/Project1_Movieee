@@ -137,9 +137,8 @@ time to catch it:
 | further / unknown | a single baseline check per run |
 
 Pass 1 always polls everything, so every show gets at least one check per
-cron fire; the remaining budget goes to the near ones. With the default
-budget of 60 and this week's 28 slots, the soonest show is polled ~every
-67 s (~48×/hour) while next Thursday's gets ~2×/run. As each show approaches
+cron fire; the remaining budget goes to the near ones. Shows that
+have already started are dropped, so they don't use up the budget. As each show approaches
 it climbs the tiers automatically — the scheduler recomputes proximity every
 run. Lower `max_requests_per_run` to be gentler, raise it to poll harder.
 
@@ -147,16 +146,16 @@ run. Lower `max_requests_per_run` to be gentler, raise it to poll harder.
 
 ```toml
 [criteria]
-min_row = "E"              # E and further back; A-D are too close for 70mm
-max_row = ""               # optional back limit, e.g. "L"
-max_centre_offset = 0.5    # 0.0 = dead centre, 1.0 = the aisle seat
+min_row = "F"              # first row of the main block
+max_row = "K"              # optional back limit; "" for none
+max_centre_offset = 0.2    # 0.0 = dead centre, 1.0 = the aisle seat
 include_accessible = false # leave wheelchair/companion seats alone
-min_adjacent = 1           # 2 = only tell me about pairs
+min_adjacent = 2           # 1 = tell me about single seats too
 ```
 
 `max_centre_offset` is a fraction of the row's half-width, so it means the
 same thing in a 14-seat row and a 24-seat row. `0.5` keeps the middle half;
-drop to `0.3` if you're fussy. Alerts are ranked most-central first.
+`0.2` keeps only seats within about 3 of the middle of a 35-seat row. Alerts are ranked most-central first.
 
 ## Alert behaviour
 

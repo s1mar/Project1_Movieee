@@ -6,7 +6,7 @@ import unittest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 
 from seatwatch.__main__ import plan_schedule, _requests_over, _stride_for
-from seatwatch.config import Config, Showtime
+from seatwatch.config import THEATRE_TZ, Config, Showtime
 
 NOW = datetime.datetime(2026, 8, 21, 9, 0, 0).timestamp()
 
@@ -19,7 +19,8 @@ def cfg(**kw):
 
 
 def show(hours_from_now):
-    start = datetime.datetime.fromtimestamp(NOW + hours_from_now * 3600)
+    start = datetime.datetime.fromtimestamp(NOW + hours_from_now * 3600,
+                                            THEATRE_TZ).replace(tzinfo=None)
     return Showtime(id=str(int(hours_from_now * 100)),
                     starts=start.isoformat())
 
@@ -37,6 +38,14 @@ class StrideTests(unittest.TestCase):
     def test_unknown_start_is_treated_as_far(self):
         # hours_until returns 1e6 for missing starts.
         self.assertEqual(_stride_for(1e6), 6)
+
+
+class StartTimeTests(unittest.TestCase):
+    def test_starts_is_montreal_time_whatever_the_runner_clock(self):
+        show_ = Showtime(id="1", starts="2026-12-27T19:30:00")
+        now = datetime.datetime(2026, 12, 27, 23, 30,
+                                tzinfo=datetime.timezone.utc).timestamp()
+        self.assertAlmostEqual(show_.hours_until(now), 1.0)
 
 
 class ScheduleTests(unittest.TestCase):

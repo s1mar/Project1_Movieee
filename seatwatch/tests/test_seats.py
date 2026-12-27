@@ -5,8 +5,8 @@ import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 
-from seatwatch.seats import (Criteria, Seat, col_number, extract_seats,
-                             match_seats, row_ordinal)
+from seatwatch.seats import (Criteria, Seat, centre_offset, col_number, extract_seats,
+                             match_seats, row_extent, row_ordinal)
 
 FIXTURES = pathlib.Path(__file__).parent / "fixtures"
 
@@ -133,16 +133,29 @@ if __name__ == "__main__":
 
 
 class AndroidIntentTests(unittest.TestCase):
-    def test_resolve_deeplink_to_www(self):
-        from seatwatch.notify import resolve_deeplink
-        url = resolve_deeplink(
-            "https://apis.cineplex.com/prod/cpx/theatrical/deeplink"
-            "?s=404521&a=0000000001&l=9406&m=the-odyssey&ss=False")
-        self.assertIn("www.cineplex.com/Movie/the-odyssey", url)
-        self.assertIn("VistaSessionId=404521", url)
-        self.assertIn("LocationId=9406", url)
+    def test_seat_map_url_names_the_showing(self):
+        from seatwatch.notify import seat_map_url
+        self.assertEqual(
+            seat_map_url("9406", "412871"),
+            "https://www.cineplex.com/ticketing/preview"
+            "?theatreId=9406&showtimeId=412871&dbox=False")
 
-    def test_resolve_leaves_non_deeplink_untouched(self):
-        from seatwatch.notify import resolve_deeplink
-        self.assertEqual(resolve_deeplink("https://x/y"), "https://x/y")
+    def test_grid_column_zero_counts_towards_the_row_width(self):
+        # Real rows F-J are columns 0..34, so column 17 is dead centre.
+        seats = [Seat(row="F", col=str(c), available=True, column=c)
+                 for c in range(35)]
+        self.assertEqual(row_extent(seats, "F"), (0, 34))
+        self.assertEqual(centre_offset(seats, seats[17]), 0.0)
+
+    def test_shipped_config_keeps_only_centre_pairs_in_f_to_k(self):
+        from seatwatch.config import load
+        crit = load().criteria
+        seats = [Seat(row=r, col=str(c), available=True, column=c)
+                 for r in "EFGHIJ" for c in range(1, 36)]
+        got = {m.label for m in match_seats(seats, crit)}
+        self.assertEqual(got, {f"{r}{c}" for r in "FGHIJ"
+                               for c in range(15, 22)})
+        lone = [Seat(row="G", col=str(c), available=c == 18, column=c)
+                for c in range(1, 36)]
+        self.assertEqual(match_seats(lone, crit), [])
 

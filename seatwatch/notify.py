@@ -16,29 +16,19 @@ TIMEOUT = 15
 class Alert:
     title: str
     body: str
-    url: str = ""          # primary tap target: the app deep link
-    booking_url: str = ""  # secondary: straight into the browser booking flow
+    url: str = ""  # tap target
     priority: str = "high"
 
 
-def resolve_deeplink(deeplink_url: str) -> str:
-    """Turn the feed's apis.cineplex.com deeplink into the www.cineplex.com
-    page it redirects to, so the app (which registers www links, not the api
-    host) can catch it. Returns the input unchanged if it isn't a deeplink.
+def seat_map_url(theatre_id: str, showtime_id: str) -> str:
+    """The public seat map for one showing, with its own Buy Tickets button.
+
+    The feed's own links don't work for a logged-out visitor: the app deep
+    link lands on the general film page and the ticketing redirect gives 401.
     """
-    parsed = urllib.parse.urlparse(deeplink_url)
-    if "/deeplink" not in parsed.path:
-        return deeplink_url
-    q = urllib.parse.parse_qs(parsed.query)
-    def one(k, default=""):
-        return (q.get(k) or [default])[0]
-    slug = one("m", "the-odyssey")
     params = urllib.parse.urlencode({
-        "deepLinkToSession": "true", "filmSlug": slug,
-        "VistaSessionId": one("s"), "VistaHOCategoryCode": one("a"),
-        "LocationId": one("l"), "IsSeriesShowtime": one("ss", "False"),
-    })
-    return f"https://www.cineplex.com/Movie/{slug}?{params}"
+        "theatreId": theatre_id, "showtimeId": showtime_id, "dbox": "False"})
+    return f"https://www.cineplex.com/ticketing/preview?{params}"
 
 
 def _post(url: str, data: bytes, headers: dict[str, str]) -> None:
@@ -67,16 +57,11 @@ def send_ntfy(alert: Alert, topic: str, server: str = "https://ntfy.sh") -> None
     }
     actions = []
     if alert.url:
-        # Tapping the notification opens the Cineplex app straight to this
-        # showtime (falls back to the website if the app isn't installed).
         payload["click"] = alert.url
-        actions.append({"action": "view", "label": "Open app",
+        actions.append({"action": "view", "label": "Open seat map",
                         "url": alert.url})
-    if alert.booking_url:
-        actions.append({"action": "view", "label": "Book in browser",
-                        "url": alert.booking_url})
     if actions:
-        payload["actions"] = actions[:3]
+        payload["actions"] = actions
     _post(server.rstrip("/"), json.dumps(payload).encode("utf-8"),
           {"Content-Type": "application/json"})
 
