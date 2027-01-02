@@ -1,0 +1,544 @@
+{
+  "control": {
+    "cursor": 1798533115.0,
+    "paused": true
+  },
+  "showtimes": {
+    "9406:405789": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411378.949441,
+      "last_checked": 1798533319.68305
+    },
+    "9406:405790": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411379.2774649,
+      "last_checked": 1798533320.1869206
+    },
+    "9406:405791": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411379.6171057,
+      "last_checked": 1798533320.4579968
+    },
+    "9406:405792": {
+      "alerted": {
+        "F17": 1798425933.7588534,
+        "F18": 1798425933.7588534
+      },
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411380.0067399,
+      "last_checked": 1798533320.763755
+    },
+    "9406:405793": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411380.7635896,
+      "last_checked": 1798533321.3120136
+    },
+    "9406:405794": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411381.0531754,
+      "last_checked": 1798533321.8282795
+    },
+    "9406:405795": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411382.0027251,
+      "last_checked": 1798533322.1073632
+    },
+    "9406:405796": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411382.3291013,
+      "last_checked": 1798533322.348526
+    },
+    "9406:405797": {
+      "alerted": {
+        "G17": 1798532188.173211,
+        "G18": 1798532188.173211
+      },
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411382.6636639,
+      "last_checked": 1798533262.2304776
+    },
+    "9406:405798": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411382.9494956,
+      "last_checked": 1798533262.4942646
+    },
+    "9406:405799": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411383.3948386,
+      "last_checked": 1798533262.8012824
+    },
+    "9406:405800": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411383.7177725,
+      "last_checked": 1798533263.1626706
+    },
+    "9406:405801": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411384.9396372,
+      "last_checked": 1798533264.3883953
+    },
+    "9406:405802": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411384.6146245,
+      "last_checked": 1798533264.1205392
+    },
+    "9406:405803": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411384.3462949,
+      "last_checked": 1798533263.8381994
+    },
+    "9406:405804": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411385.359576,
+      "last_checked": 1798533264.656716
+    },
+    "9406:405805": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411386.1458123,
+      "last_checked": 1798533265.4118643
+    },
+    "9406:405806": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411386.4456556,
+      "last_checked": 1798533265.6801193
+    },
+    "9406:405807": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411386.7196262,
+      "last_checked": 1798533266.039824
+    },
+    "9406:405808": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411387.1141932,
+      "last_checked": 1798533266.3023689
+    },
+    "9406:405809": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415004.4745774,
+      "last_checked": 1798533267.0842855
+    },
+    "9406:405810": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415005.0285163,
+      "last_checked": 1798533267.3725555
+    },
+    "9406:405811": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415005.568931,
+      "last_checked": 1798533267.6090791
+    },
+    "9406:405812": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415006.2882645,
+      "last_checked": 1798533267.878455
+    },
+    "9406:405813": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415006.7899313,
+      "last_checked": 1798533268.1489275
+    },
+    "9406:405814": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415007.507816,
+      "last_checked": 1798533268.5855024
+    },
+    "9406:405815": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415008.032446,
+      "last_checked": 1798533268.849764
+    },
+    "9406:405816": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415008.584267,
+      "last_checked": 1798533269.1138737
+    },
+    "9406:405817": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415011.2601037,
+      "last_checked": 1798533085.4575598
+    },
+    "9406:405818": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415010.7260213,
+      "last_checked": 1798533084.9679265
+    },
+    "9406:405819": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415009.9676557,
+      "last_checked": 1798533084.197647
+    },
+    "9406:405820": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415009.3847113,
+      "last_checked": 1798533083.721404
+    },
+    "9406:405821": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415011.7991164,
+      "last_checked": 1798533086.1236527
+    },
+    "9406:405822": {
+      "alerted": {
+        "J15": 1798478940.7869518,
+        "J16": 1798478940.7869518
+      },
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415012.6496222,
+      "last_checked": 1798533086.6158075
+    },
+    "9406:405823": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415013.2431684,
+      "last_checked": 1798533087.1059828
+    },
+    "9406:405824": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415013.9830842,
+      "last_checked": 1798533087.8082032
+    },
+    "9406:405825": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415016.32766,
+      "last_checked": 1798533090.235253
+    },
+    "9406:405826": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415015.7710729,
+      "last_checked": 1798533089.6100974
+    },
+    "9406:405827": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415015.027193,
+      "last_checked": 1798533089.1213307
+    },
+    "9406:405828": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415014.5424204,
+      "last_checked": 1798533088.4345555
+    },
+    "9406:405829": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415017.002381,
+      "last_checked": 1798533090.921662
+    },
+    "9406:405830": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415017.5944533,
+      "last_checked": 1798533091.5339582
+    },
+    "9406:405831": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415018.1141326,
+      "last_checked": 1798533092.1756449
+    },
+    "9406:405832": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415018.827699,
+      "last_checked": 1798533092.7055976
+    },
+    "9406:405833": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415019.3553486,
+      "last_checked": 1798533093.205035
+    },
+    "9406:405834": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415020.0895705,
+      "last_checked": 1798533093.8009062
+    },
+    "9406:405835": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415020.6196635,
+      "last_checked": 1798533094.3265817
+    },
+    "9406:405836": {
+      "alerted": {
+        "J15": 1798485395.0094795,
+        "J16": 1798485395.0094795
+      },
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415021.3545618,
+      "last_checked": 1798533095.0912921
+    },
+    "9406:405837": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415021.959884,
+      "last_checked": 1798533095.5565376
+    },
+    "9406:405838": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415022.66919,
+      "last_checked": 1798533096.1254447
+    },
+    "9406:405839": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415023.172024,
+      "last_checked": 1798533096.8253634
+    },
+    "9406:405840": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415023.7569404,
+      "last_checked": 1798533097.198866
+    },
+    "9406:405841": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415024.5566757,
+      "last_checked": 1798533097.8808248
+    },
+    "9406:405842": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415025.0872855,
+      "last_checked": 1798533098.3782618
+    },
+    "9406:405843": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415025.7475646,
+      "last_checked": 1798533098.8793168
+    },
+    "9406:405844": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415026.3150218,
+      "last_checked": 1798533099.623524
+    },
+    "9406:405845": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415026.9143765,
+      "last_checked": 1798533100.119234
+    },
+    "9406:405846": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415027.660999,
+      "last_checked": 1798533100.7667334
+    },
+    "9406:405847": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415028.2610393,
+      "last_checked": 1798533101.3098524
+    },
+    "9406:405848": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415029.0745788,
+      "last_checked": 1798533101.8418276
+    },
+    "9406:405849": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415029.6576622,
+      "last_checked": 1798533102.488844
+    },
+    "9406:405850": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415030.170493,
+      "last_checked": 1798533103.000964
+    },
+    "9406:405851": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415031.0336373,
+      "last_checked": 1798533104.245101
+    },
+    "9406:405852": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415031.5838346,
+      "last_checked": 1798533105.1130939
+    },
+    "9406:405853": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415032.2847855,
+      "last_checked": 1798533105.6281228
+    },
+    "9406:405854": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415032.8042078,
+      "last_checked": 1798533106.302237
+    },
+    "9406:405855": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415033.426565,
+      "last_checked": 1798533106.7874248
+    },
+    "9406:405856": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415034.199554,
+      "last_checked": 1798533107.5216928
+    },
+    "9406:411884": {
+      "alerted": {
+        "H20": 1798515292.4644198,
+        "H21": 1798515292.4644198
+      },
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411378.6267402,
+      "last_checked": 1798533319.4170582
+    },
+    "9406:412659": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411385.6745045,
+      "last_checked": 1798533264.9872823
+    },
+    "9406:412660": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798415003.7095356,
+      "last_checked": 1798533266.6341376
+    },
+    "9406:412870": {
+      "alerted": {
+        "H20": 1798508635.4026897,
+        "H21": 1798508635.4026897
+      },
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411380.341163,
+      "last_checked": 1798533321.023158
+    },
+    "9406:412871": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": 1798411384.0314188,
+      "last_checked": 1798533263.412689
+    },
+    "__watchlist__": {
+      "alerted": {},
+      "available": [],
+      "failures": 0,
+      "first_seen": null
+    }
+  },
+  "version": 1
+}
